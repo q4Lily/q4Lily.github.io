@@ -458,3 +458,7 @@ body.free.touch .wish-btn{display:grid}
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;transition-delay:0s !important}
   .reveal{opacity:1;transform:none}
 }
+
+.timer{flex-wrap:wrap}
+.timer .stat{flex:1 1 calc(33.333% - 10px);min-width:0}
+.timer .stat b{font-variant-numeric:tabular-nums}
