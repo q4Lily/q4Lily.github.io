@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Our journey | Lily and Soushiyant</title>
-<meta name="description" content="Toro Studio, a light and paper design studio in Hoi An. Follow a floating lotus lantern down a festival river at night.">
+<meta name="description" content="Lily &amp; Soushiyant. Follow a floating lotus lantern down a festival river at night.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@
 <canvas id="scene" aria-label="A paper lotus lantern floating down a festival river at night in Hoi An" tabindex="-1"></canvas>
 
 <header class="bar" id="bar">
-  <a class="brand" href="#launch" aria-label="Toro Studio, back to the launch steps">
+  <a class="brand" href="#launch" aria-label="Lily &amp; Soushiyant, back to the launch steps">
     <svg viewBox="0 0 22 28" aria-hidden="true"><line x1="11" y1="0" x2="11" y2="4" stroke="#FFE082" stroke-width="1"/><rect x="6" y="4" width="10" height="2" rx="1" fill="#5C3B24"/><ellipse cx="11" cy="14" rx="9" ry="8.5" fill="#FFB300"/><ellipse cx="11" cy="14.5" rx="5" ry="6.5" fill="#FFE082" opacity=".75"/><path d="M4 14 Q11 9 18 14 M4 16 Q11 21 18 16" stroke="#FF8F00" stroke-width=".7" fill="none" opacity=".7"/><rect x="6" y="22" width="10" height="2" rx="1" fill="#5C3B24"/><line x1="11" y1="24" x2="11" y2="28" stroke="#E2553F" stroke-width="1.4"/></svg>
     <div><b>Our journey</b><span>Lily &amp; Soushiyant</span></div>
   </a>
@@ -79,7 +79,7 @@
   <!-- 01 launch steps -->
   <section class="zone hero" id="launch" data-zone="0">
     <div class="hero-copy">
-      <p class="eyebrow">Toro Studio · Hội An</p>
+      <p class="eyebrow">Lily &amp; Soushiyant</p>
       <h1>Let it <em>drift.</em></h1>
       <p class="lede">A light and paper design studio on the Thu Bồn river, making brands that glow quietly and last.</p>
       <div class="cta">
@@ -95,13 +95,15 @@
   <section class="zone left" id="bridge" data-zone="1">
     <div class="plate reveal">
       <p class="tag">02 · The covered bridge</p>
-      <h2>Built slowly, <em>lit by hand.</em></h2>
-      <p>Since 2012 we have worked from an old shophouse a few steps from the Japanese bridge. Lantern makers taught us the craft: a frame you can trust, paper you can feel, and light that only shows when it is needed.</p>
-      <p>Today nine of us design identities, packaging and spaces for teams who would rather be remembered than shouted about.</p>
-      <div class="tags" aria-label="Studio in numbers">
-        <div class="stat"><b data-count="14">14</b><small>years on the river</small></div>
-        <div class="stat"><b data-count="320">320</b><small>brands lit</small></div>
-        <div class="stat"><b data-count="9">9</b><small>makers in the studio</small></div>
+      <h2>This journey began on <em>22 October 2026.</em></h2>
+      <p>This journey started on 22 October 2026.</p>
+      <div class="tags timer" id="journeyTimer" role="timer" aria-label="Time since 22 October 2026">
+        <div class="stat"><b data-u="y">0</b><small>years</small></div>
+        <div class="stat"><b data-u="mo">0</b><small>months</small></div>
+        <div class="stat"><b data-u="d">0</b><small>days</small></div>
+        <div class="stat"><b data-u="h">0</b><small>hours</small></div>
+        <div class="stat"><b data-u="mi">0</b><small>minutes</small></div>
+        <div class="stat"><b data-u="s">0</b><small>seconds</small></div>
       </div>
     </div>
   </section>
@@ -243,8 +245,8 @@
 </main>
 
 <footer class="foot">
-  <span class="fb">Toro Studio</span>
-  <span>© 2026 Toro Studio, Hội An · Design: <a href="https://templatemo.com" rel="nofollow noopener" target="_blank">TemplateMo</a></span>
+  <span class="fb">Lily &amp; Soushiyant</span>
+  <span>© 2026 Lily &amp; Soushiyant · Design: <a href="https://templatemo.com" rel="nofollow noopener" target="_blank">TemplateMo</a></span>
 </footer>
 
 <div class="dock" id="dock" role="region" aria-label="Scene controls">
@@ -276,6 +278,28 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"><i></i><span id="toastText"></span></div>
 
+<script>
+(function(){
+  var START=new Date(2026,9,22,0,0,0); // 22 October 2026, local time
+  var el=document.getElementById('journeyTimer'); if(!el)return;
+  var out={};['y','mo','d','h','mi','s'].forEach(function(k){out[k]=el.querySelector('[data-u="'+k+'"]');});
+  function anchor(m){return new Date(START.getFullYear(),START.getMonth()+m,START.getDate(),0,0,0);}
+  function tick(){
+    var n=new Date(), v={y:0,mo:0,d:0,h:0,mi:0,s:0};
+    if(n>START){
+      var tm=(n.getFullYear()-START.getFullYear())*12+n.getMonth()-START.getMonth();
+      if(anchor(tm)>n)tm--;
+      var rest=Math.floor((n-anchor(tm))/1000);
+      v.y=Math.floor(tm/12); v.mo=tm%12;
+      v.d=Math.floor(rest/86400); rest%=86400;
+      v.h=Math.floor(rest/3600); rest%=3600;
+      v.mi=Math.floor(rest/60); v.s=rest%60;
+    }
+    for(var k in out) out[k].textContent=v[k];
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
 <script src="three.min.js"></script>
 <script src="three-addons.js"></script>
 <script src="templatemo-634-script.js"></script>
